@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hallenfussball Kasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich, sportlich, klar – eine Vereinskasse, kein Marketing.
+   IDEA: die Anzeigetafel und der Hallenboden einer Turnhalle.
+   PICTURE: die Mitgliedertabelle selbst, darüber eine Tafel mit den Kennzahlen.
+   COLOUR and TYPE: Hallenblau dominant, Parkett-Ahorn als Fläche, Signalorange als Akzent; Barlow Condensed + Barlow.
+   LAYOUT: blaue Tafel oben, Tabelle, Termine, Admin-Bereich darunter; eine Spalte, stapelt auf dem Handy. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe0,#0c1730);--card:light-dark(#fffaf0,#13213f);--ink:light-dark(#141b2b,#eef1f8);--mute:light-dark(#5d6476,#9aa6c2);
+--blue:#123c8c;--blue2:light-dark(#123c8c,#1d4fb0);--org:#ff6a1a;--line:light-dark(#e2d6bd,#24365e);--ok:light-dark(#1d7a3f,#5fd38b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:32px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.board{background:var(--blue2);color:#fff;position:relative;overflow:hidden}
+.board::before{content:"";position:absolute;inset:auto -10% -140px auto;width:420px;height:420px;border:6px solid rgba(255,255,255,.14);border-radius:50%}
+.board::after{content:"";position:absolute;top:0;bottom:0;right:calc(10% + 204px);border-left:6px solid rgba(255,255,255,.14)}
+.board .wrap{position:relative}
+.sub{color:#c9d6f5;margin:6px 0 22px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:rgba(0,0,0,.22);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(30px,5vw,44px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:#c9d6f5}
+.kpi.hot b{color:var(--org)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:600 14px Barlow,sans-serif;color:var(--mute);background:light-dark(#efe4cc,#182a4f)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;background:light-dark(#efe4cc,#182a4f)}
+.open{color:var(--org);font-weight:600}.paid{color:var(--ok);font-weight:600}
+.inactive td:first-child{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.sess{display:grid;gap:10px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.s .d{font:800 22px/1.1 "Barlow Condensed",sans-serif}.s .d small{display:block;font:500 13px Barlow;color:var(--mute)}
+.s .who{font-size:15px}.s .pp{text-align:right;white-space:nowrap}.s .pp b{font:800 22px "Barlow Condensed";color:var(--blue2)}
+:root[data-theme=dark] .s .pp b{color:#8fb0ff}
+.s .pp small{display:block;font-size:13px;color:var(--mute)}
+.s.pl{padding:10px 16px;opacity:.85}.s.pl .d{font-size:18px}.s.due{opacity:1;border-color:var(--org)}
+.s .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--org);border-color:var(--org);color:#1a0d02}
+button.ghost{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+input{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fff,#0c1730);color:var(--ink)}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.admin{background:light-dark(#efe4cc,#101d38);border-top:6px solid var(--org)}
+.panel{background:var(--card);border-radius:10px;padding:18px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:44px;border-radius:22px;padding:0 16px}
+.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.calc{font-size:15px;color:var(--mute);margin:0 0 12px}.calc b{color:var(--ink)}
+.mem{display:grid;gap:8px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 8em auto;gap:8px;align-items:center}
+.msg{min-height:1.5em;font-size:14px;color:var(--org);font-weight:600}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 10px}
+.s{grid-template-columns:minmax(0,1fr) auto}.s .who{grid-column:1/-1;grid-row:2}
+.m{grid-template-columns:minmax(0,1fr) 6.5em}.m button{grid-column:1/-1}}
+@media(max-width:480px){#tbl th:nth-child(3),#tbl td:nth-child(3){display:none}#tbl th,#tbl td{padding:9px 7px}#tbl{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.kpi b{transition:color .3s}}
+</style>
+</head>
+<body>
+<header class="band board"><div class="wrap">
+  <h1>Hallenfussball Kasse</h1>
+  <p class="sub">Die Hallenmiete wird pro Termin durch alle geteilt, die dabei waren. Hier sieht jede und jeder, wie oft er gespielt hat und was er schuldet.</p>
+  <div class="kpis">
+    <div class="kpi"><b id="kTer">–</b><span>Gespielte Termine</span></div>
+    <div class="kpi"><b id="kTot">–</b><span>Hallenmiete total</span></div>
+    <div class="kpi"><b id="kLast">–</b><span id="kLastL">Pro Kopf letztes Mal</span></div>
+    <div class="kpi hot"><b id="kOpen">–</b><span>Noch offen</span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Wer zahlt wie viel</h2>
+  <div id="status" class="empty">Daten werden geladen…</div>
+  <div class="scroll"><table id="tbl" hidden>
+    <thead><tr><th>Name</th><th class="n">Spiele</th><th class="n">Anteil total</th><th class="n">Bezahlt</th><th class="n">Offen</th></tr></thead>
+    <tbody id="tb"></tbody><tfoot id="tf"></tfoot>
+  </table></div>
+  <p class="note">Beträge auf 5 Rappen gerundet. Berechnung je Termin: Hallenmiete ÷ Anzahl Anwesende.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Gespielte Termine</h2>
+  <div id="sess" class="sess"></div>
+  <h2 style="margin-top:36px">Kommende Termine</h2>
+  <div id="plan" class="sess"></div>
+</div></section>
+
+<section class="band admin" id="admin" hidden><div class="wrap">
+  <h2>Verwaltung</h2>
+  <div class="panel">
+    <h3 id="fTitle" style="margin:0 0 12px;font-size:20px">Neuer Termin</h3>
+    <div class="row">
+      <label>Datum<input type="date" id="fDate"></label>
+      <label>Hallenmiete CHF<input type="number" id="fCost" min="0" step="0.05" inputmode="decimal" style="width:9em"></label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="calc" id="calc"></p>
+    <div class="row">
+      <button class="pri" id="fSave">Termin speichern</button>
+      <button id="fAll">Alle auswählen</button>
+      <button id="fCancel" hidden>Abbrechen</button>
+    </div>
+    <div class="msg" id="fMsg"></div>
+  </div>
+  <div class="panel">
+    <h3 style="margin:0 0 12px;font-size:20px">Mitglieder &amp; Zahlungen</h3>
+    <div class="mem" id="mem"></div>
+    <div class="row" style="margin-top:14px">
+      <label style="flex:1">Neues Mitglied<input id="nName" placeholder="Vorname Name"></label>
+      <button id="nAdd">Hinzufügen</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label>Standard-Hallenmiete CHF<input type="number" id="dCost" min="0" step="0.05" style="width:9em"></label>
+      <button id="dSave">Speichern</button>
+    </div>
+    <div class="msg" id="mMsg"></div>
+  </div>
+</div></section>
+</main>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <details id="login" class="panel">
+    <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Admin-Login</summary>
+    <p class="calc">Nur für die Verwaltung. Melde dich mit deinem GitHub-Zugangsschlüssel an (beginnt mit <b>github_pat_</b>). Er bleibt nur in diesem Browser gespeichert.</p>
+    <div class="row" id="loginForm">
+      <label style="flex:1">Zugangsschlüssel<input type="password" id="tok" autocomplete="current-password"></label>
+      <button class="pri" id="tokGo">Anmelden</button>
+    </div>
+    <div class="row" id="logoutRow" hidden><span class="calc" style="margin:0">Angemeldet als Admin.</span><button id="tokOut">Abmelden</button></div>
+    <div class="msg" id="lMsg"></div>
+  </details>
+  <p class="note" id="upd"></p>
+</div></footer>
+
+<script>
+{
+/* Repository: aus der GitHub-Pages-Adresse abgeleitet (owner.github.io/repo). */
+const REPO=(()=>{const o=location.hostname.split('.')[0],r=location.pathname.split('/').filter(Boolean)[0];return location.hostname.endsWith('github.io')&&r?o+'/'+r:'';})();
+const API='https://api.github.com/repos/'+REPO+'/contents/data.json';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r5=x=>Math.round(x*20)/20;
+const chf=x=>'CHF '+r5(x).toFixed(2);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return {day:dt.toLocaleDateString('de-CH',{day:'numeric',month:'short'}),wd:dt.toLocaleDateString('de-CH',{weekday:'long',year:'numeric'})}};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+let token=ls.get('hf_token'),admin=false,members=[],sessions=[],cfg={cost:110},editId=null,sel=new Set(),loaded=false,busy=false;
+
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)};
+const gh=(url,opt={})=>fetch(url,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(opt.headers||{})},cache:'no-store'});
+
+function apply(d){cfg={cost:+d.cost||110};members=d.members||[];sessions=(d.sessions||[]).filter(s=>s.date);loaded=true;render()}
+async function readApi(){const r=await gh(API);if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();return {sha:j.sha,data:JSON.parse(b64d(j.content))}}
+async function load(){
+  try{
+    if(admin){apply((await readApi()).data);return}
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;apply(await r.json());
+  }catch(e){$('status').hidden=false;$('status').textContent='Daten konnten nicht geladen werden. Bitte später nochmals versuchen.';console.error(e)}
+}
+/* Änderung speichern: neueste Datei holen, ändern, als Commit zurückschreiben. */
+async function save(mut,label){
+  if(busy)return false;busy=true;
+  try{
+    for(let i=0;i<2;i++){
+      const {sha,data}=await readApi();mut(data);
+      const r=await gh(API,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:label,sha,content:b64e(JSON.stringify(data,null,1)+'\n')})});
+      if(r.ok){apply(data);$('upd').textContent='Gespeichert. Für Besucher ohne Login erscheint die Änderung nach 1–2 Minuten.';return true}
+      if(r.status!==409&&r.status!==422)throw new Error('GitHub '+r.status);
+    }
+    throw new Error('Konflikt');
+  }finally{busy=false}
+}
+
+function stats(){
+  const st={};members.forEach(m=>st[m.id]={n:0,owe:0});
+  sessions.forEach(s=>{const p=(s.present||[]).filter(id=>st[id]);if(!p.length)return;const sh=(+s.cost||0)/p.length;p.forEach(id=>{st[id].n++;st[id].owe+=sh})});
+  return st;
+}
+function render(){
+  if(!loaded)return;
+  const st=stats();
+  const list=[...members].sort((a,b)=>(b.active!==false)-(a.active!==false)||a.name.localeCompare(b.name,'de'));
+  $('status').hidden=list.length>0;$('status').textContent='Noch keine Mitglieder erfasst.';
+  $('tbl').hidden=!list.length;
+  let tN=0,tO=0,tP=0,tOpen=0;
+  $('tb').innerHTML=list.map(m=>{const s=st[m.id],paid=+m.paid||0,open=s.owe-paid;tN+=s.n;tO+=s.owe;tP+=paid;if(open>0.024)tOpen+=open;
+    const oc=open>0.024?`<span class="open">${chf(open)}</span>`:open<-0.024?`<span class="paid">Guthaben ${chf(-open)}</span>`:s.owe?'<span class="paid">bezahlt</span>':'–';
+    return `<tr class="${m.active===false?'inactive':''}"><td>${esc(m.name)}</td><td class="n">${s.n}</td><td class="n">${chf(s.owe)}</td><td class="n">${chf(paid)}</td><td class="n">${oc}</td></tr>`}).join('');
+  $('tf').innerHTML=list.length?`<tr><td>Total</td><td class="n">${tN}</td><td class="n">${chf(tO)}</td><td class="n">${chf(tP)}</td><td class="n">${chf(tOpen)}</td></tr>`:'';
+  const ss=sessions.filter(s=>(s.present||[]).length).sort((a,b)=>b.date.localeCompare(a.date));
+  const plan=sessions.filter(s=>!(s.present||[]).length).sort((a,b)=>a.date.localeCompare(b.date));
+  const tot=ss.reduce((a,s)=>a+(+s.cost||0),0);
+  $('kTer').textContent=ss.length;$('kTot').textContent=chf(tot);$('kOpen').textContent=chf(tOpen);
+  const last=ss[0];
+  $('kLast').textContent=last?chf(last.cost/last.present.length):'–';
+  $('kLastL').textContent=last?`Pro Kopf am ${fmtD(last.date).day}`:'Pro Kopf letztes Mal';
+  const name=id=>members.find(m=>m.id===id)?.name;
+  $('sess').innerHTML=ss.length?ss.map(s=>{const p=(s.present||[]).map(name).filter(Boolean),d=fmtD(s.date);
+    return `<div class="s"><div class="d">${esc(d.day)}<small>${esc(d.wd)}</small></div>
+      <div class="who">${p.map(esc).join(', ')}</div>
+      <div class="pp"><b>${chf(s.cost/p.length)}</b><small>${p.length} Personen · ${chf(+s.cost||0)}</small></div>
+      ${admin?`<div class="act"><button class="ghost" data-ed="${esc(s.id)}">Bearbeiten</button><button class="ghost" data-del="${esc(s.id)}">Löschen</button></div>`:''}</div>`}).join('')
+    :'<div class="empty">Noch keine gespielten Termine erfasst.</div>';
+  const td=today();
+  $('plan').innerHTML=plan.length?plan.map(s=>{const d=fmtD(s.date),past=s.date<=td;
+    return `<div class="s pl${past&&admin?' due':''}"><div class="d">${esc(d.day)}<small>${esc(d.wd)}</small></div>
+      <div class="who">${past?'Anwesende noch nicht erfasst':'geplant'}</div>
+      <div class="pp"><small>${chf(+s.cost||0)}</small></div>
+      ${admin?`<div class="act"><button class="ghost${past?' pri':''}" data-ed="${esc(s.id)}">Anwesende erfassen</button><button class="ghost" data-del="${esc(s.id)}">Fällt aus</button></div>`:''}</div>`}).join('')
+    :'<div class="empty">Keine geplanten Termine.</div>';
+  $('admin').hidden=!admin;
+  if(admin)renderAdmin();
+}
+function renderAdmin(){
+  const act=members.filter(m=>m.active!==false||sel.has(m.id)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  $('chips').innerHTML=act.length?act.map(m=>`<button class="chip" aria-pressed="${sel.has(m.id)}" data-chip="${esc(m.id)}">${esc(m.name)}</button>`).join(''):'<span class="calc">Zuerst Mitglieder hinzufügen.</span>';
+  updCalc();
+  const ms=[...members].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  if(!$('mem').contains(document.activeElement))
+  $('mem').innerHTML=ms.map(m=>`<div class="m"><span>${esc(m.name)}${m.active===false?' <small style="color:var(--mute)">(inaktiv)</small>':''}</span>
+    <label>Bezahlt CHF<input type="number" step="0.05" min="0" value="${esc(+m.paid||0)}" data-paid="${esc(m.id)}"></label>
+    <button class="ghost" data-tog="${esc(m.id)}">${m.active===false?'Aktivieren':'Deaktivieren'}</button></div>`).join('')||'<span class="calc">Noch niemand.</span>';
+  if(document.activeElement!==$('dCost'))$('dCost').value=cfg.cost;
+}
+function updCalc(){const c=parseFloat($('fCost').value)||0,n=sel.size;$('calc').innerHTML=n?`<b>${n}</b> dabei · <b>${chf(c/n)}</b> pro Person`:'Tippe an, wer dabei war.'}
+function resetForm(){editId=null;sel=new Set();$('fDate').value=today();$('fCost').value=cfg.cost;$('fTitle').textContent='Neuer Termin';$('fCancel').hidden=true;$('fSave').textContent='Termin speichern';renderAdmin()}
+const msg=(el,t)=>{$(el).textContent=t;clearTimeout(msg[el]);msg[el]=setTimeout(()=>$(el).textContent='',5000)};
+const fail=(el,e)=>{console.error(e);msg(el,'Speichern fehlgeschlagen. Bitte Verbindung und Login prüfen.')};
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='tokGo'){const v=$('tok').value.trim();if(!v)return;token=v;
+    try{const r=await gh('https://api.github.com/repos/'+REPO);const j=r.ok?await r.json():{};
+      if(!j.permissions?.push)throw 0;ls.set('hf_token',v);admin=true;$('tok').value='';showLogin();await load();resetForm();msg('lMsg','Angemeldet.')}
+    catch{token=null;msg('lMsg','Anmeldung fehlgeschlagen: Schlüssel ungültig oder ohne Schreibrecht.')}return}
+  if(t.id==='tokOut'){ls.set('hf_token',null);token=null;admin=false;showLogin();render();return}
+  if(!admin)return;
+  if(t.dataset.chip){const id=t.dataset.chip;sel.has(id)?sel.delete(id):sel.add(id);t.setAttribute('aria-pressed',sel.has(id));updCalc();return}
+  if(t.dataset.ed){const s=sessions.find(x=>x.id===t.dataset.ed);if(!s)return;editId=s.id;sel=new Set(s.present||[]);$('fDate').value=s.date;$('fCost').value=s.cost;
+    $('fTitle').textContent='Termin bearbeiten';$('fCancel').hidden=false;$('fSave').textContent='Änderungen speichern';renderAdmin();$('admin').scrollIntoView({behavior:'smooth'});return}
+  if(t.dataset.del){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Wirklich?';setTimeout(()=>{t.dataset.sure='';render()},3000);return}
+    const id=t.dataset.del;try{await save(d=>{d.sessions=d.sessions.filter(s=>s.id!==id)},'Termin entfernt');if(editId===id)resetForm()}catch(err){fail('fMsg',err)}return}
+  if(t.dataset.tog){const id=t.dataset.tog;try{await save(d=>{const m=d.members.find(x=>x.id===id);if(m)m.active=m.active===false},'Mitglied aktiv/inaktiv')}catch(err){fail('mMsg',err)}return}
+  if(t.id==='fAll'){members.filter(m=>m.active!==false).forEach(m=>sel.add(m.id));renderAdmin();return}
+  if(t.id==='fCancel'){resetForm();return}
+  if(t.id==='fSave'){
+    const date=$('fDate').value,cost=parseFloat($('fCost').value);
+    if(!date)return msg('fMsg','Bitte ein Datum wählen.');if(!(cost>=0))return msg('fMsg','Bitte die Hallenmiete angeben.');if(!sel.size)return msg('fMsg','Bitte mindestens eine Person auswählen.');
+    const id=editId||nid(),rec={id,date,cost,present:[...sel]},was=editId;
+    t.disabled=true;
+    try{if(await save(d=>{const i=d.sessions.findIndex(s=>s.id===id);i<0?d.sessions.push(rec):d.sessions[i]=rec},'Termin '+date)){msg('fMsg',was?'Termin aktualisiert.':'Termin gespeichert.');resetForm()}}catch(err){fail('fMsg',err)}
+    t.disabled=false;return}
+  if(t.id==='nAdd'){const n=$('nName').value.trim();if(!n)return;
+    try{await save(d=>{d.members.push({id:nid(),name:n,active:true,paid:0})},'Mitglied '+n);$('nName').value='';msg('mMsg',n+' hinzugefügt.')}catch(err){fail('mMsg',err)}return}
+  if(t.id==='dSave'){const c=parseFloat($('dCost').value);if(!(c>=0))return;
+    try{await save(d=>{d.cost=c},'Standard-Miete');msg('mMsg','Standard gespeichert.')}catch(err){fail('mMsg',err)}}
+});
+document.addEventListener('change',async e=>{
+  const id=e.target.dataset?.paid;if(!id||!admin)return;const v=parseFloat(e.target.value)||0;
+  try{await save(d=>{const m=d.members.find(x=>x.id===id);if(m)m.paid=v},'Zahlung');msg('mMsg','Zahlung gespeichert.')}catch(err){fail('mMsg',err)}
+});
+$('fCost').addEventListener('input',updCalc);
+$('nName').addEventListener('keydown',e=>{if(e.key==='Enter')$('nAdd').click()});
+$('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('tokGo').click()});
+function showLogin(){$('loginForm').hidden=admin;$('logoutRow').hidden=!admin;if(admin)$('login').open=false}
+
+(async()=>{
+  if(token&&REPO){try{const r=await gh('https://api.github.com/repos/'+REPO);const j=r.ok?await r.json():{};admin=!!j.permissions?.push}catch{}}
+  if(!admin&&token){ls.set('hf_token',null);token=null}
+  if(!REPO)$('login').hidden=true;
+  showLogin();await load();if(admin)resetForm();
+})();
+}
+</script>
+</body>
+</html>

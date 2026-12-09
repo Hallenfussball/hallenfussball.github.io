@@ -1,0 +1,209 @@
+{
+ "cost": 110,
+ "members": [
+  {
+   "id": "alan",
+   "name": "Alan",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "andreas",
+   "name": "Andreas",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "anis",
+   "name": "Anis",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "constantin",
+   "name": "Constantin",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "donato",
+   "name": "Donato",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "dusan",
+   "name": "Dusan",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "ivailo",
+   "name": "Ivailo",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "ivan",
+   "name": "Ivan",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "malik",
+   "name": "Malik",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "manuel",
+   "name": "Manuel",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "moritz",
+   "name": "Moritz",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "niclas",
+   "name": "Niclas",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "noah",
+   "name": "Noah",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "renato",
+   "name": "Renato",
+   "active": true,
+   "paid": 0
+  },
+  {
+   "id": "sanjin",
+   "name": "Sanjin",
+   "active": true,
+   "paid": 0
+  }
+ ],
+ "sessions": [
+  {
+   "id": "d20261203",
+   "date": "2026-12-03",
+   "cost": 110,
+   "present": [
+    "noah",
+    "andreas",
+    "manuel"
+   ]
+  },
+  {
+   "id": "d20261210",
+   "date": "2026-12-10",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20261217",
+   "date": "2026-12-17",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20261224",
+   "date": "2026-12-24",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20261231",
+   "date": "2026-12-31",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270107",
+   "date": "2027-01-07",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270114",
+   "date": "2027-01-14",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270121",
+   "date": "2027-01-21",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270128",
+   "date": "2027-01-28",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270204",
+   "date": "2027-02-04",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270211",
+   "date": "2027-02-11",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270218",
+   "date": "2027-02-18",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270225",
+   "date": "2027-02-25",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270304",
+   "date": "2027-03-04",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270311",
+   "date": "2027-03-11",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270318",
+   "date": "2027-03-18",
+   "cost": 110,
+   "present": []
+  },
+  {
+   "id": "d20270325",
+   "date": "2027-03-25",
+   "cost": 110,
+   "present": []
+  }
+ ]
+}
